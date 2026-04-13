@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication</title>
+    <style>
+
+        .container{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: solid 1px ;
+            max-width: 600px;
+            margin: auto;
+        }
+        #login, #register{
+            display: flex;
+            gap: 30px;
+            flex-direction: column;
+            padding: 50px;
+        }
+        #register{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <form id="login" onsubmit="login(event)">
+            <h1>Login</h1>
+            <label for="username"> Username : 
+                <input type="text" name="username" required placeholder="Enter your username">
+            </label>
+            <label for="password"> Password : 
+                <input type="password" name="password"  required placeholder="Enter your password">
+            </label>
+            <button>Login</button>
+            <h4>Create new Account? 
+                <button type="button" id="goRegister">register</button>
+            </h4>
+        </form>
+
+        <form id="register" onsubmit="register(event)">
+            <h1>Register</h1>
+            <label for="username"> Create Username : 
+                <input type="text" name="username" required placeholder="Enter your username">
+            </label>
+            <label for="password"> Create Password : 
+                <input type="password" name="password" required placeholder="Enter your password">
+            </label>
+            <label for="confirmPassword"> Confirm Password : 
+                <input type="password" name="confirmPassword" required placeholder="Enter your password again">
+            </label>
+            <button>Register</button>
+
+            <h4>Already having account? 
+                <button type="button" id="goLogin">Login</button>
+            </h4>
+
+        </form>
+
+    </div>
+    
+</body>
+<script>
+    document.getElementById("goRegister").addEventListener("click", () => {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("register").style.display = "flex";
+    });
+    document.getElementById("goLogin").addEventListener("click", () => {
+        document.getElementById("login").style.display = "flex";
+        document.getElementById("register").style.display = "none";
+    });
+
+    const login = (e) =>{
+        e.preventDefault();
+        console.log("login successfull");
+        window.location.reload();
+    }
+    
+    const register = (e) =>{
+        e.preventDefault();
+        console.log("register successfull");
+        window.location.reload();
+    }
+
+    setInterval( ()=>{
+        window.location.reload()
+    }, 5000 )
+
+</script>
+</html>
