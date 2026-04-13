@@ -1,8 +1,8 @@
 # Servlet + JDBC (Interview-Level)
 
-[ ] HTTP basics (methods, status codes, headers)
+[ X ] HTTP basics (methods, status codes, headers)
 
-[ ] Servlet lifecycle
+[ X ] Servlet lifecycle
 [ ] URL mapping (@WebServlet)
 
 [ ] doGet / doPost

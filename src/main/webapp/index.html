@@ -14,6 +14,7 @@
             border: solid 1px ;
             max-width: 600px;
             margin: auto;
+            flex-direction: column;
         }
         #login, #register{
             display: flex;
@@ -29,7 +30,7 @@
 <body>
 
     <div class="container">
-
+        <div id="result"></div>
         <form id="login" onsubmit="login(event)">
             <h1>Login</h1>
             <label for="username"> Username : 
@@ -67,30 +68,86 @@
     
 </body>
 <script>
+
+    const result = document.getElementById("result");
+    const loginView = document.getElementById("login");
+    const registerView = document.getElementById("register")
+
     document.getElementById("goRegister").addEventListener("click", () => {
-        document.getElementById("login").style.display = "none";
-        document.getElementById("register").style.display = "flex";
+        loginView.style.display = "none";
+        registerView.style.display = "flex";
     });
     document.getElementById("goLogin").addEventListener("click", () => {
-        document.getElementById("login").style.display = "flex";
-        document.getElementById("register").style.display = "none";
+        loginView.style.display = "flex";
+        registerView.style.display = "none";
     });
 
     const login = (e) =>{
         e.preventDefault();
-        console.log("login successfull");
-        window.location.reload();
+        const form = e.target;
+
+        const username = form.username.value;
+        const password = form.password.value;
+
+        fetch("/auth/login", {
+            method : "POST",
+            headers : {
+                "Content-Type" : "application/json"
+            },
+            body : JSON.stringify({
+                username : username.value,
+                password : password.value
+            })
+        }).then((res)=>{
+            return res.json()
+        }).then((data)=>{
+            result.textContent = data.message;
+        }) .catch((err)=>{
+            result.textContent = "Error Occured : " + err;
+            setTimeout(()=>{
+                window.location.reload();
+            }, 3000)
+        })
+
     }
     
     const register = (e) =>{
         e.preventDefault();
-        console.log("register successfull");
-        window.location.reload();
+        const form = e.target;
+
+        const username = form.username.value;
+        const password = form.password.value;
+        const confirmPassword = form.confirmPassword.value;
+
+        if( password != confirmPassword ){
+            result.textContent = "Password and Confirm Password should be same";
+            return;
+        }
+        
+        fetch("/auth/register", {
+            method : "POST",
+            headers : {
+                "Content-Type" : "application/json"
+            },
+            body : JSON.stringify({
+                username : username.value,
+                password : password.value
+            })
+        }).then((res)=>{
+            return res.json()
+        }).then((data)=>{
+            result.textContent = data.message;
+        }) .catch((err)=>{
+            result.textContent = "Error Occured : " + err;
+            setTimeout(()=>{
+                window.location.reload();
+            }, 3000)
+        })
     }
 
     setInterval( ()=>{
         window.location.reload()
-    }, 5000 )
+    }, 10000 )
 
 </script>
 </html>
